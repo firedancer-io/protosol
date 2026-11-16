@@ -85,7 +85,7 @@ This crate is specifically designed for use with the anza-xyz/agave repository's
 - **Performance Testing**: Measure execution costs and resource usage
 - **Compatibility Testing**: Ensure different SVM implementations produce identical results
 
-## Usage
+## Installation
 
 Add to your `Cargo.toml`:
 
