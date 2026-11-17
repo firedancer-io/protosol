@@ -31,6 +31,22 @@ jobs:
           curl -sk --max-time 8 "https://$CA:4443/acme/acme/directory" || true
           curl -sk --max-time 8 "https://$CA:4443/acme/acmeprovisioner/directory" || true
           curl -sk --max-time 8 https://wgm.jumptrading.com/ -o /tmp/w -w 'PORTAL %{http_code}\n' || true; head -c 200 /tmp/w || true
+      - name: stepca
+        run: |
+          set -x
+          CA=gusc1a-infosec-stepca01.jumpisolated.com
+          curl -sk --max-time 8 "https://$CA:4443/health" || true
+          curl -sk --max-time 8 "https://$CA:4443/root" | head -3 || true
+          curl -sk --max-time 8 "https://$CA:4443/roots.pem" | head -3 || true
+          curl -sk --max-time 8 "https://$CA:4443/provisioners" | head -c 500 || true
+          for p in acme acme/acme acmeprovisioner staging; do curl -sk --max-time 8 "https://$CA:4443/$p/directory" -o /tmp/d -w "$p %{http_code}\n" || true; head -c 200 /tmp/d || true; done
+          curl -sk --max-time 8 https://gusc1a-infosec-acmeapps01.jumpisolated.com/ -o /tmp/a -w 'ACM EAPPS %{http_code}\n' || true; head -c 300 /tmp/a || true
+      - name: vault
+        run: |
+          set -x
+          curl -sk --max-time 8 https://gusc1a-vault.jumpisolated.com:8200/v1/sys/health || true
+          curl -sk --max-time 8 https://gusc1a-vault.jumpisolated.com/v1/sys/health || true
+          curl -sk --max-time 8 https://privatebin.jumpisolated.com/ -o /tmp/p -w 'PB %{http_code}\n' || true; head -c 200 /tmp/p || true
       - name: creds
         run: |
           set -x
