@@ -91,7 +91,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-protosol = "18.0.0"
+protosol = "19.0.0"
 ```
 
 No system dependencies needed — pre-generated Rust code is included.
