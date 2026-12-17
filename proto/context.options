@@ -3,6 +3,9 @@ context.proto include:"../../../../ballet/nanopb/pb_firedancer.h"
 
 fd_exec_test.FeatureSet.features type:FT_POINTER
 
+fd_exec_test.FeatureLists.hardcoded_features type:FT_POINTER
+fd_exec_test.FeatureLists.supported_features type:FT_POINTER
+
 fd_exec_test.AcctState.address max_size:32 fixed_length:true
 fd_exec_test.AcctState.data type:FT_POINTER
 fd_exec_test.AcctState.owner max_size:32 fixed_length:true
