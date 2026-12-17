@@ -209,9 +209,12 @@ pub struct TxnResult {
     /// 8-byte XXH64 hash (seed 0) of the transaction return data, or 0 if empty.
     #[prost(fixed64, tag = "16")]
     pub return_data_hash: u64,
-    /// Number of executed compute units
+    /// Total compute units charged, including depleted_units.
     #[prost(uint64, tag = "11")]
     pub executed_units: u64,
+    /// Compute units drained by SIMD-0182 on a VM fault, zero otherwise.
+    #[prost(uint64, tag = "17")]
+    pub depleted_units: u64,
     /// The collected fees in this transaction
     #[prost(message, optional, tag = "12")]
     pub fee_details: ::core::option::Option<FeeDetails>,
@@ -1030,8 +1033,12 @@ pub struct InstrEffects {
     /// InstrContext.
     #[prost(message, repeated, tag = "3")]
     pub modified_accounts: ::prost::alloc::vec::Vec<AcctState>,
+    /// Compute units remaining after execution and any SIMD-0182 depletion.
     #[prost(uint64, tag = "4")]
     pub cu_avail: u64,
+    /// Compute units drained by SIMD-0182 on a VM fault, zero otherwise.
+    #[prost(uint64, tag = "7")]
+    pub depleted_units: u64,
     /// 8-byte XXH64 hash (seed 0) of the instruction return data, or 0 if empty.
     #[prost(fixed64, tag = "6")]
     pub return_data_hash: u64,
@@ -1242,9 +1249,12 @@ pub struct SyscallEffects {
     /// Result of a successful execution
     #[prost(uint64, tag = "2")]
     pub r0: u64,
-    /// CU's remaining
+    /// Compute units remaining after execution and any SIMD-0182 depletion.
     #[prost(uint64, tag = "3")]
     pub cu_avail: u64,
+    /// Compute units drained by SIMD-0182 on a VM fault in a CPI callee, zero otherwise.
+    #[prost(uint64, tag = "16")]
+    pub depleted_units: u64,
     /// 8-byte XXH64 hashes (seed 0) of the VM memory regions, or 0 if empty.
     #[prost(fixed64, tag = "13")]
     pub heap_hash: u64,

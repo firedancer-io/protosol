@@ -141,8 +141,10 @@ message TxnResult {
 
   // 8-byte XXH64 hash (seed 0) of the transaction return data, or 0 if empty.
   fixed64 return_data_hash = 16;
-  // Number of executed compute units
+  // Total compute units charged, including depleted_units.
   uint64 executed_units = 11;
+  // Compute units drained by SIMD-0182 on a VM fault, zero otherwise.
+  uint64 depleted_units = 17;
   // The collected fees in this transaction
   FeeDetails fee_details = 12;
   // Loaded accounts data size
