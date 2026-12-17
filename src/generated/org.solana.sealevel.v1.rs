@@ -8,6 +8,17 @@ pub struct FeatureSet {
     #[prost(fixed64, repeated, tag = "1")]
     pub features: ::prost::alloc::vec::Vec<u64>,
 }
+/// Features advertised by a conformance target. Both lists use the same
+/// feature ID encoding as FeatureSet and must be disjoint.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct FeatureLists {
+    /// Features that must always be enabled.
+    #[prost(fixed64, repeated, tag = "1")]
+    pub hardcoded_features: ::prost::alloc::vec::Vec<u64>,
+    /// Features the fuzzer may enable or disable.
+    #[prost(fixed64, repeated, tag = "2")]
+    pub supported_features: ::prost::alloc::vec::Vec<u64>,
+}
 /// The complete state of an account excluding its public key.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AcctState {
